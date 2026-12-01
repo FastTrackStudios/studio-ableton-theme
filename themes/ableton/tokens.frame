@@ -6,7 +6,7 @@
   <Variables modes="dark light">
     <!-- ink: black glyphs on the light greys, light ones on the dark -->
     <Var name="text" dark="#d4d4d4" light="#000000" />
-    <Var name="text.dim" dark="#9a9a9a" light="#545454" />
+    <Var name="text.dim" dark="#9a9a9a" light="#383838" />
     <Var name="text.faint" dark="#6e6e6e" light="#6e6e6e" />
     <Var name="text.bright" dark="#f2f2f2" light="#000000" />
     <Var name="accent" dark="#ffb100" light="#ffb100" />
@@ -96,5 +96,145 @@
     <Var name="local.knob_track" dark="#141414" light="#171717" />
     <Var name="local.fader" dark="#e0e0e0" light="#000000" />
     <Var name="local.title_ink" value="#000000" />
+    <!-- spec 2: every area the views draw natively. Most are this pack's own
+         colours by reference; the hue runs are the shared ones. -->
+    <Var name="arrange.selection" dark="#ffb10040" light="#ffb10040" />
+    <Var name="border.strong" dark="$hardware.edge" light="$hardware.edge" />
+    <Var name="comp.active" dark="$accent" light="$accent" />
+    <Var name="comp.ground" dark="$arrange.row_alt" light="$arrange.row_alt" />
+    <Var name="comp.swipe" dark="$selected" light="$selected" />
+    <Var name="comp.take" dark="$surface.raised" light="$surface.raised" />
+    <Var name="control" dark="$hardware" light="$hardware" />
+    <Var name="control.active" dark="$accent" light="$accent" />
+    <Var name="editor.accent" dark="$accent" light="$accent" />
+    <Var name="editor.band_0" dark="#7a5cff" light="#7a5cff" />
+    <Var name="editor.band_1" dark="#3fa9f5" light="#3fa9f5" />
+    <Var name="editor.band_2" dark="#4fd1a5" light="#4fd1a5" />
+    <Var name="editor.band_3" dark="#ffd166" light="#ffd166" />
+    <Var name="editor.bg" dark="$arrange.ground" light="$arrange.ground" />
+    <Var name="editor.border_strong" dark="$hardware.edge" light="$hardware.edge" />
+    <Var name="editor.cc_0" dark="#38bdf8" light="#38bdf8" />
+    <Var name="editor.cc_1" dark="#f472b6" light="#f472b6" />
+    <Var name="editor.cc_2" dark="#a3e635" light="#a3e635" />
+    <Var name="editor.cc_3" dark="#fbbf24" light="#fbbf24" />
+    <Var name="editor.cc_4" dark="#c084fc" light="#c084fc" />
+    <Var name="editor.cc_5" dark="#2dd4bf" light="#2dd4bf" />
+    <Var name="editor.cc_6" dark="#fb7185" light="#fb7185" />
+    <Var name="editor.cc_7" dark="#94a3b8" light="#94a3b8" />
+    <Var name="editor.control" dark="$hardware" light="$hardware" />
+    <Var name="editor.control_active" dark="$accent" light="$accent" />
+    <Var name="editor.control_hover" dark="$field" light="$field" />
+    <Var name="editor.control_selected" dark="$selected" light="$selected" />
+    <Var name="editor.drum_cymbal" dark="#f472b6" light="#f472b6" />
+    <Var name="editor.drum_hat" dark="#22d3ee" light="#22d3ee" />
+    <Var name="editor.drum_kick" dark="#ef4444" light="#ef4444" />
+    <Var name="editor.drum_other" dark="#c084fc" light="#c084fc" />
+    <Var name="editor.drum_ride" dark="#60a5fa" light="#60a5fa" />
+    <Var name="editor.drum_snare" dark="#f59e0b" light="#f59e0b" />
+    <Var name="editor.drum_tom" dark="#a3e635" light="#a3e635" />
+    <Var name="editor.family_cymbal" dark="#3f2f37" light="#b1a2aa" />
+    <Var name="editor.family_hat" dark="#263b3e" light="#98adb0" />
+    <Var name="editor.family_kick" dark="#3e2a2a" light="#b19c9c" />
+    <Var name="editor.family_other" dark="#353536" light="#a7a7a8" />
+    <Var name="editor.family_ride" dark="#2d353f" light="#9fa8b2" />
+    <Var name="editor.family_snare" dark="#3f3423" light="#b1a795" />
+    <Var name="editor.family_tom" dark="#353d28" light="#a7af9a" />
+    <Var name="editor.gold" dark="$accent" light="$accent" />
+    <Var name="editor.grid_beat" dark="$grid.beat" light="$grid.beat" />
+    <Var name="editor.grid_sub" dark="$grid.sub" light="$grid.sub" />
+    <Var name="editor.gutter_bg" dark="$surface.sunken" light="$surface.sunken" />
+    <Var name="editor.handle" dark="$text.bright" light="$text.bright" />
+    <Var name="editor.key_black" dark="#161616" light="#3a3a3a" />
+    <Var name="editor.key_label" dark="#141414" light="$text.dim" />
+    <Var name="editor.key_white" dark="#8a8a8a" light="#f2f2f2" />
+    <Var name="editor.microtonal" dark="$editor.zone" light="$editor.zone" />
+    <Var name="editor.octave_line" dark="$grid.bar" light="$grid.bar" />
+    <Var name="editor.panel" dark="$surface.raised" light="$surface.raised" />
+    <Var name="editor.panel_border" dark="$border" light="$border" />
+    <Var name="editor.peaks" dark="$text.faint" light="$text.faint" />
+    <Var name="editor.pitch_0" dark="#ef4444" light="#ef4444" />
+    <Var name="editor.pitch_1" dark="#f97316" light="#f97316" />
+    <Var name="editor.pitch_10" dark="#a855f7" light="#a855f7" />
+    <Var name="editor.pitch_11" dark="#ec4899" light="#ec4899" />
+    <Var name="editor.pitch_2" dark="#f59e0b" light="#f59e0b" />
+    <Var name="editor.pitch_3" dark="#eab308" light="#eab308" />
+    <Var name="editor.pitch_4" dark="#84cc16" light="#84cc16" />
+    <Var name="editor.pitch_5" dark="#22c55e" light="#22c55e" />
+    <Var name="editor.pitch_6" dark="#14b8a6" light="#14b8a6" />
+    <Var name="editor.pitch_7" dark="#06b6d4" light="#06b6d4" />
+    <Var name="editor.pitch_8" dark="#3b82f6" light="#3b82f6" />
+    <Var name="editor.pitch_9" dark="#6366f1" light="#6366f1" />
+    <Var name="editor.playhead" dark="$playhead" light="$playhead" />
+    <Var name="editor.razor" dark="$rec" light="$rec" />
+    <Var name="editor.reference" dark="$accent" light="$accent" />
+    <Var name="editor.row_a" dark="$arrange.row" light="$arrange.row" />
+    <Var name="editor.row_b" dark="$arrange.row_alt" light="$arrange.row_alt" />
+    <Var name="editor.selected" dark="$selected" light="$selected" />
+    <Var name="editor.string_0" dark="#f97316" light="#f97316" />
+    <Var name="editor.string_1" dark="#f59e0b" light="#f59e0b" />
+    <Var name="editor.string_2" dark="#eab308" light="#eab308" />
+    <Var name="editor.string_3" dark="#84cc16" light="#84cc16" />
+    <Var name="editor.string_4" dark="#22d3ee" light="#22d3ee" />
+    <Var name="editor.string_5" dark="#60a5fa" light="#60a5fa" />
+    <Var name="editor.string_6" dark="#a78bfa" light="#a78bfa" />
+    <Var name="editor.string_7" dark="#f472b6" light="#f472b6" />
+    <Var name="editor.surface_bar" dark="$surface.raised" light="$surface.raised" />
+    <Var name="editor.surface_inset" dark="$surface.sunken" light="$surface.sunken" />
+    <Var name="editor.text" dark="$text" light="$text" />
+    <Var name="editor.text_bright" dark="$text.bright" light="$text.bright" />
+    <Var name="editor.text_dim" dark="$text.dim" light="$text.dim" />
+    <Var name="editor.text_faint" dark="$text.faint" light="$text.faint" />
+    <Var name="editor.zone" dark="$meter.warn" light="$meter.warn" />
+    <Var name="font.mono" dark="\"Inter\"" light="\"Inter\"" />
+    <Var name="item.fade" dark="$text.dim" light="$text.dim" />
+    <Var name="item.label" dark="$text" light="$text" />
+    <Var name="item.muted" dark="$text.faint" light="$text.faint" />
+    <Var name="item.peaks" dark="$text" light="$text" />
+    <Var name="item.selected" dark="$selected" light="$selected" />
+    <Var name="lane.ground" dark="$arrange.row_alt" light="$arrange.row_alt" />
+    <Var name="lane.other" dark="$accent" light="$accent" />
+    <Var name="lane.pan" dark="$pan" light="$pan" />
+    <Var name="lane.point" dark="$text.bright" light="$text.bright" />
+    <Var name="lane.volume" dark="$meter.safe" light="$meter.safe" />
+    <Var name="meter.peak" dark="$text.bright" light="$text.bright" />
+    <Var name="mixer.fader_cap" dark="$hardware" light="$hardware" />
+    <Var name="mixer.fader_track" dark="$meter.well" light="$meter.well" />
+    <Var name="mixer.ink" dark="$text" light="$text" />
+    <Var name="mixer.master" dark="$surface.raised" light="$surface.raised" />
+    <Var name="mixer.strip" dark="$surface.raised" light="$surface.raised" />
+    <Var name="mixer.strip_selected" dark="$surface" light="$surface" />
+    <Var name="progress.ground" dark="$surface.sunken" light="$surface.sunken" />
+    <Var name="progress.ink" dark="$text" light="$text" />
+    <Var name="progress.marker" dark="$text.bright" light="$text.bright" />
+    <Var name="progress.played" dark="$accent" light="$accent" />
+    <Var name="progress.section" dark="$surface.raised" light="$surface.raised" />
+    <Var name="radius.item" dark="2" light="2" />
+    <Var name="radius.panel" dark="4" light="4" />
+    <Var name="ruler.marker" dark="$accent" light="$accent" />
+    <Var name="ruler.region" dark="$surface.raised" light="$surface.raised" />
+    <Var name="ruler.rule" dark="$border" light="$border" />
+    <Var name="size.body" dark="12" light="12" />
+    <Var name="size.title" dark="14" light="14" />
+    <Var name="space.gap" dark="6" light="6" />
+    <Var name="space.pad" dark="8" light="8" />
+    <Var name="space.unit" dark="4" light="4" />
+    <Var name="strip.live" dark="false" light="false" />
+    <Var name="strip.touch" dark="false" light="false" />
+    <Var name="surface.bar" dark="$surface.raised" light="$surface.raised" />
+    <Var name="surface.deep" dark="$surface.sunken" light="$surface.sunken" />
+    <Var name="tcp.index" dark="$text.dim" light="$text.dim" />
+    <Var name="tcp.ink" dark="$text" light="$text" />
+    <Var name="tcp.rule" dark="$rail.rule" light="$rail.rule" />
+    <Var name="tcp.selected" dark="$selected" light="$selected" />
+    <Var name="track.dim" dark="0.2" light="0.2" />
+    <Var name="track.none" dark="$text.faint" light="$text.faint" />
+    <Var name="track.snap" dark="true" light="true" />
+    <Var name="transport.button" dark="$hardware" light="$hardware" />
+    <Var name="transport.button_on" dark="$accent" light="$accent" />
+    <Var name="transport.ground" dark="$surface.raised" light="$surface.raised" />
+    <Var name="transport.ink" dark="$text" light="$text" />
+    <Var name="transport.play" dark="$meter.safe" light="$meter.safe" />
+    <Var name="transport.record" dark="$rec" light="$rec" />
+    <Var name="transport.time" dark="$text.bright" light="$text.bright" />
   </Variables>
 </Document>
