@@ -1,0 +1,295 @@
+<Document>
+  <!-- The arrangement, Ableton-style: square clips with a coloured title
+       bar, alternating lane shades, a ruler whose beats hang from its top,
+       locators as flags. Everything else is FTS's. -->
+  <Page name="item.audio">
+    <Frame name="Clip" w=160 h=47 bind:w="w" bind:h="h" clip=true>
+      <Rectangle name="Body" w=160 h=47 bind:w="w" bind:h="h" bind:fill="item.muted ? $surface.raised : mix(item.color, $arrange.ground, 0.45)" />
+      <Rectangle name="%peaks" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" bind:fill="alpha(#000000, 0.62)" bind:visible="!item.offline && h > 16" />
+      <Text name="Offline" y=22 w=160 h=12 size=9 weight=700 text-align="center" bind:w="w" bind:y="h / 2 - 2" bind:visible="item.offline" fill="#000000">MEDIA OFFLINE</Text>
+      <Rectangle name="Title" w=160 h=11 bind:w="w" bind:fill="item.muted ? $text.faint : (item.selected ? darken(item.color, 0.45) : item.color)" />
+      <Text name="Name" x=3 y=1 w=150 h=10 size=8 weight=700 bind:w="max(w - 6, 0)" bind:text="item.name" bind:fill="item.selected ? item.color : $local.title_ink">Clip</Text>
+      <Vector name="Fade in" w=10 h=47 geometry="M0,47 L10,11" bind:geometry="\"M0,\" + fmt(h, 2) + \" L\" + fmt(item.fade_in, 2) + \",11\"" stroke-weight=1.2 bind:stroke="$text.bright" bind:visible="item.fade_in > 0" />
+      <Vector name="Fade out" w=10 h=47 geometry="M0,11 L10,47" bind:geometry="\"M\" + fmt(w - item.fade_out, 2) + \",11 L\" + fmt(w, 2) + \",\" + fmt(h, 2)" stroke-weight=1.2 bind:stroke="$text.bright" bind:visible="item.fade_out > 0" />
+      <Rectangle name="Handle in" w=5 h=5 y=3 bind:x="max(item.fade_in - 2.5, 0)" bind:fill="$text.bright" bind:visible="item.handles || item.fade_in > 0" />
+      <Rectangle name="Handle out" w=5 h=5 y=3 bind:x="w - max(item.fade_out - 2.5, 0) - 5" bind:fill="$text.bright" bind:visible="item.handles || item.fade_out > 0" />
+      <Rectangle name="Outline" x=0.5 y=0.5 w=159 h=46 bind:w="w - 1" bind:h="h - 1" stroke-weight=1 bind:stroke="item.selected ? $text.bright : (item.other ? item.other_color : $arrange.divider)" />
+      <Frame name="@start" w=6 h=47 bind:h="h" />
+      <Frame name="@end" w=6 h=47 bind:x="w - 6" bind:h="h" />
+      <Frame name="@fade-in" w=8 h=6 bind:x="max(item.fade_in - 4, 0)" />
+      <Frame name="@fade-out" w=8 h=6 bind:x="w - max(item.fade_out - 4, 0) - 8" />
+    </Frame>
+  </Page>
+  <Page name="item.midi">
+    <Frame name="Clip" w=160 h=47 bind:w="w" bind:h="h" clip=true>
+      <Rectangle name="Body" w=160 h=47 bind:w="w" bind:h="h" bind:fill="item.muted ? $surface.raised : mix(item.color, $arrange.ground, 0.45)" />
+      <Rectangle name="%notes" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" bind:fill="alpha(#000000, 0.7)" bind:visible="!item.offline && h > 16" />
+      <Text name="Offline" y=22 w=160 h=12 size=9 weight=700 text-align="center" bind:w="w" bind:y="h / 2 - 2" bind:visible="item.offline" fill="#000000">MEDIA OFFLINE</Text>
+      <Rectangle name="Title" w=160 h=11 bind:w="w" bind:fill="item.muted ? $text.faint : (item.selected ? darken(item.color, 0.45) : item.color)" />
+      <Text name="Name" x=3 y=1 w=150 h=10 size=8 weight=700 bind:w="max(w - 6, 0)" bind:text="item.name" bind:fill="item.selected ? item.color : $local.title_ink">Clip</Text>
+      <Vector name="Fade in" w=10 h=47 geometry="M0,47 L10,11" bind:geometry="\"M0,\" + fmt(h, 2) + \" L\" + fmt(item.fade_in, 2) + \",11\"" stroke-weight=1.2 bind:stroke="$text.bright" bind:visible="item.fade_in > 0" />
+      <Vector name="Fade out" w=10 h=47 geometry="M0,11 L10,47" bind:geometry="\"M\" + fmt(w - item.fade_out, 2) + \",11 L\" + fmt(w, 2) + \",\" + fmt(h, 2)" stroke-weight=1.2 bind:stroke="$text.bright" bind:visible="item.fade_out > 0" />
+      <Rectangle name="Handle in" w=5 h=5 y=3 bind:x="max(item.fade_in - 2.5, 0)" bind:fill="$text.bright" bind:visible="item.handles || item.fade_in > 0" />
+      <Rectangle name="Handle out" w=5 h=5 y=3 bind:x="w - max(item.fade_out - 2.5, 0) - 5" bind:fill="$text.bright" bind:visible="item.handles || item.fade_out > 0" />
+      <Rectangle name="Outline" x=0.5 y=0.5 w=159 h=46 bind:w="w - 1" bind:h="h - 1" stroke-weight=1 bind:stroke="item.selected ? $text.bright : (item.other ? item.other_color : $arrange.divider)" />
+      <Frame name="@start" w=6 h=47 bind:h="h" />
+      <Frame name="@end" w=6 h=47 bind:x="w - 6" bind:h="h" />
+      <Frame name="@fade-in" w=8 h=6 bind:x="max(item.fade_in - 4, 0)" />
+      <Frame name="@fade-out" w=8 h=6 bind:x="w - max(item.fade_out - 4, 0) - 8" />
+    </Frame>
+  </Page>
+  <Page name="item.lighting">
+    <Frame name="Clip" w=160 h=47 bind:w="w" bind:h="h" clip=true>
+      <Rectangle name="Body" w=160 h=47 bind:w="w" bind:h="h" bind:fill="item.muted ? $surface.raised : mix(item.color, $arrange.ground, 0.45)" />
+      <Rectangle name="%swatches" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" bind:fill="#000000" bind:visible="!item.offline && h > 16" />
+      <Text name="Offline" y=22 w=160 h=12 size=9 weight=700 text-align="center" bind:w="w" bind:y="h / 2 - 2" bind:visible="item.offline" fill="#000000">MEDIA OFFLINE</Text>
+      <Rectangle name="Title" w=160 h=11 bind:w="w" bind:fill="item.muted ? $text.faint : (item.selected ? darken(item.color, 0.45) : item.color)" />
+      <Text name="Name" x=3 y=1 w=150 h=10 size=8 weight=700 bind:w="max(w - 6, 0)" bind:text="item.name" bind:fill="item.selected ? item.color : $local.title_ink">Clip</Text>
+      <Vector name="Fade in" w=10 h=47 geometry="M0,47 L10,11" bind:geometry="\"M0,\" + fmt(h, 2) + \" L\" + fmt(item.fade_in, 2) + \",11\"" stroke-weight=1.2 bind:stroke="$text.bright" bind:visible="item.fade_in > 0" />
+      <Vector name="Fade out" w=10 h=47 geometry="M0,11 L10,47" bind:geometry="\"M\" + fmt(w - item.fade_out, 2) + \",11 L\" + fmt(w, 2) + \",\" + fmt(h, 2)" stroke-weight=1.2 bind:stroke="$text.bright" bind:visible="item.fade_out > 0" />
+      <Rectangle name="Handle in" w=5 h=5 y=3 bind:x="max(item.fade_in - 2.5, 0)" bind:fill="$text.bright" bind:visible="item.handles || item.fade_in > 0" />
+      <Rectangle name="Handle out" w=5 h=5 y=3 bind:x="w - max(item.fade_out - 2.5, 0) - 5" bind:fill="$text.bright" bind:visible="item.handles || item.fade_out > 0" />
+      <Rectangle name="Outline" x=0.5 y=0.5 w=159 h=46 bind:w="w - 1" bind:h="h - 1" stroke-weight=1 bind:stroke="item.selected ? $text.bright : (item.other ? item.other_color : $arrange.divider)" />
+      <Frame name="@start" w=6 h=47 bind:h="h" />
+      <Frame name="@end" w=6 h=47 bind:x="w - 6" bind:h="h" />
+      <Frame name="@fade-in" w=8 h=6 bind:x="max(item.fade_in - 4, 0)" />
+      <Frame name="@fade-out" w=8 h=6 bind:x="w - max(item.fade_out - 4, 0) - 8" />
+    </Frame>
+  </Page>
+  <Page name="item.video">
+    <Frame name="Clip" w=160 h=47 bind:w="w" bind:h="h" clip=true>
+      <Rectangle name="Body" w=160 h=47 bind:w="w" bind:h="h" bind:fill="item.muted ? $surface.raised : mix(item.color, $arrange.ground, 0.45)" />
+      <Rectangle name="%frames" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" bind:fill="#ffffff" bind:visible="!item.offline && h > 16" />
+      <Text name="Offline" y=22 w=160 h=12 size=9 weight=700 text-align="center" bind:w="w" bind:y="h / 2 - 2" bind:visible="item.offline" fill="#000000">MEDIA OFFLINE</Text>
+      <Rectangle name="Title" w=160 h=11 bind:w="w" bind:fill="item.muted ? $text.faint : (item.selected ? darken(item.color, 0.45) : item.color)" />
+      <Text name="Name" x=3 y=1 w=150 h=10 size=8 weight=700 bind:w="max(w - 6, 0)" bind:text="item.name" bind:fill="item.selected ? item.color : $local.title_ink">Clip</Text>
+      <Vector name="Fade in" w=10 h=47 geometry="M0,47 L10,11" bind:geometry="\"M0,\" + fmt(h, 2) + \" L\" + fmt(item.fade_in, 2) + \",11\"" stroke-weight=1.2 bind:stroke="$text.bright" bind:visible="item.fade_in > 0" />
+      <Vector name="Fade out" w=10 h=47 geometry="M0,11 L10,47" bind:geometry="\"M\" + fmt(w - item.fade_out, 2) + \",11 L\" + fmt(w, 2) + \",\" + fmt(h, 2)" stroke-weight=1.2 bind:stroke="$text.bright" bind:visible="item.fade_out > 0" />
+      <Rectangle name="Handle in" w=5 h=5 y=3 bind:x="max(item.fade_in - 2.5, 0)" bind:fill="$text.bright" bind:visible="item.handles || item.fade_in > 0" />
+      <Rectangle name="Handle out" w=5 h=5 y=3 bind:x="w - max(item.fade_out - 2.5, 0) - 5" bind:fill="$text.bright" bind:visible="item.handles || item.fade_out > 0" />
+      <Rectangle name="Outline" x=0.5 y=0.5 w=159 h=46 bind:w="w - 1" bind:h="h - 1" stroke-weight=1 bind:stroke="item.selected ? $text.bright : (item.other ? item.other_color : $arrange.divider)" />
+      <Frame name="@start" w=6 h=47 bind:h="h" />
+      <Frame name="@end" w=6 h=47 bind:x="w - 6" bind:h="h" />
+      <Frame name="@fade-in" w=8 h=6 bind:x="max(item.fade_in - 4, 0)" />
+      <Frame name="@fade-out" w=8 h=6 bind:x="w - max(item.fade_out - 4, 0) - 8" />
+    </Frame>
+  </Page>
+  <Page name="item.empty">
+    <Frame name="Clip" w=160 h=47 bind:w="w" bind:h="h" clip=true>
+      <Rectangle name="Body" w=160 h=47 bind:w="w" bind:h="h" bind:fill="item.muted ? $surface.raised : mix(item.color, $arrange.ground, 0.45)" />
+      
+      <Text name="Offline" y=22 w=160 h=12 size=9 weight=700 text-align="center" bind:w="w" bind:y="h / 2 - 2" bind:visible="item.offline" fill="#000000">MEDIA OFFLINE</Text>
+      <Rectangle name="Title" w=160 h=11 bind:w="w" bind:fill="item.muted ? $text.faint : (item.selected ? darken(item.color, 0.45) : item.color)" />
+      <Text name="Name" x=3 y=1 w=150 h=10 size=8 weight=700 bind:w="max(w - 6, 0)" bind:text="item.name" bind:fill="item.selected ? item.color : $local.title_ink">Clip</Text>
+      <Vector name="Fade in" w=10 h=47 geometry="M0,47 L10,11" bind:geometry="\"M0,\" + fmt(h, 2) + \" L\" + fmt(item.fade_in, 2) + \",11\"" stroke-weight=1.2 bind:stroke="$text.bright" bind:visible="item.fade_in > 0" />
+      <Vector name="Fade out" w=10 h=47 geometry="M0,11 L10,47" bind:geometry="\"M\" + fmt(w - item.fade_out, 2) + \",11 L\" + fmt(w, 2) + \",\" + fmt(h, 2)" stroke-weight=1.2 bind:stroke="$text.bright" bind:visible="item.fade_out > 0" />
+      <Rectangle name="Handle in" w=5 h=5 y=3 bind:x="max(item.fade_in - 2.5, 0)" bind:fill="$text.bright" bind:visible="item.handles || item.fade_in > 0" />
+      <Rectangle name="Handle out" w=5 h=5 y=3 bind:x="w - max(item.fade_out - 2.5, 0) - 5" bind:fill="$text.bright" bind:visible="item.handles || item.fade_out > 0" />
+      <Rectangle name="Outline" x=0.5 y=0.5 w=159 h=46 bind:w="w - 1" bind:h="h - 1" stroke-weight=1 bind:stroke="item.selected ? $text.bright : (item.other ? item.other_color : $arrange.divider)" />
+      <Frame name="@start" w=6 h=47 bind:h="h" />
+      <Frame name="@end" w=6 h=47 bind:x="w - 6" bind:h="h" />
+      <Frame name="@fade-in" w=8 h=6 bind:x="max(item.fade_in - 4, 0)" />
+      <Frame name="@fade-out" w=8 h=6 bind:x="w - max(item.fade_out - 4, 0) - 8" />
+    </Frame>
+  </Page>
+  <Page name="lane.track">
+    <Frame name="Root" w=800 h=51 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=800 h=50 bind:w="w" bind:h="h - 1" bind:fill="track.selected ? lighten($arrange.row, 0.06) : (lane.alt ? $arrange.row_alt : $arrange.row)" />
+      <Rectangle name="Divider" y=50 w=800 h=1 bind:y="h - 1" bind:w="w" bind:fill="$arrange.divider" />
+    </Frame>
+  </Page>
+  <Page name="lane.take">
+    <Frame name="Root" w=800 h=25 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=800 h=25 bind:w="w" bind:h="h" bind:fill="take.active ? lighten($arrange.row, 0.05) : $arrange.row_alt" />
+      <Rectangle name="Rule" w=800 h=1 bind:w="w" bind:fill="$arrange.divider" bind:visible="take.index > 0" />
+    </Frame>
+  </Page>
+  <Page name="comp.area">
+    <Frame name="Root" w=80 h=25 bind:w="w" bind:h="h">
+      <Rectangle name="Fill" w=80 h=25 bind:w="w" bind:h="h" bind:fill="alpha($accent, 0.25)" />
+      <Rectangle name="Top" w=80 h=2 bind:w="w" bind:fill="$accent" />
+    </Frame>
+  </Page>
+  <Page name="grid.bar">
+    <Frame name="Root" w=1 h=600 bind:w="w" bind:h="h">
+      <Rectangle w=1 h=600 bind:h="h" bind:fill="$grid.bar" />
+    </Frame>
+  </Page>
+  <Page name="grid.beat">
+    <Frame name="Root" w=1 h=600 bind:w="w" bind:h="h">
+      <Rectangle w=1 h=600 bind:h="h" bind:fill="$grid.beat" />
+    </Frame>
+  </Page>
+  <Page name="ruler">
+    <Frame name="Root" w=800 h=26 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=800 h=26 bind:w="w" bind:h="h" bind:fill="$ruler.ground" />
+      <Rectangle name="Rule" y=25 w=800 h=1 bind:y="h - 1" bind:w="w" bind:fill="$arrange.divider" />
+    </Frame>
+  </Page>
+  <Page name="ruler.corner">
+    <Frame name="Root" w=343 h=26 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=343 h=26 bind:w="w" bind:h="h" bind:fill="$ruler.ground" />
+      <Rectangle name="Rule" y=25 w=343 h=1 bind:y="h - 1" bind:w="w" bind:fill="$arrange.divider" />
+    </Frame>
+  </Page>
+  <Page name="ruler.bar">
+    <Frame name="Root" w=80 h=26 bind:w="w" bind:h="h">
+      <Rectangle name="Bar" w=1 h=12 bind:fill="$ruler.ink" />
+      <Rectangle name="Beat 2" w=1 h=6 bind:x="tick.beat_w * 1" bind:fill="$ruler.ink_dim" bind:visible="tick.beats > 1 && tick.beat_w >= 5" />
+      <Rectangle name="Beat 3" w=1 h=6 bind:x="tick.beat_w * 2" bind:fill="$ruler.ink_dim" bind:visible="tick.beats > 2 && tick.beat_w >= 5" />
+      <Rectangle name="Beat 4" w=1 h=6 bind:x="tick.beat_w * 3" bind:fill="$ruler.ink_dim" bind:visible="tick.beats > 3 && tick.beat_w >= 5" />
+      <Rectangle name="Beat 5" w=1 h=6 bind:x="tick.beat_w * 4" bind:fill="$ruler.ink_dim" bind:visible="tick.beats > 4 && tick.beat_w >= 5" />
+      <Rectangle name="Beat 6" w=1 h=6 bind:x="tick.beat_w * 5" bind:fill="$ruler.ink_dim" bind:visible="tick.beats > 5 && tick.beat_w >= 5" />
+      <Rectangle name="Beat 7" w=1 h=6 bind:x="tick.beat_w * 6" bind:fill="$ruler.ink_dim" bind:visible="tick.beats > 6 && tick.beat_w >= 5" />
+      <Rectangle name="Beat 8" w=1 h=6 bind:x="tick.beat_w * 7" bind:fill="$ruler.ink_dim" bind:visible="tick.beats > 7 && tick.beat_w >= 5" />
+      <Text name="Number" x=3 y=12 w=60 h=12 size=10 bind:text="tick.label" bind:visible="tick.labelled" bind:fill="$ruler.ink">1</Text>
+    </Frame>
+  </Page>
+  <Page name="band">
+    <Frame name="Root" w=800 h=20 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=800 h=20 bind:w="w" bind:h="h" bind:fill="$arrange.ground" />
+      <Rectangle name="Rule" y=19 w=800 h=1 bind:y="h - 1" bind:w="w" bind:fill="$arrange.divider" />
+    </Frame>
+  </Page>
+  <Page name="band.head">
+    <Frame name="Root" w=343 h=20 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=343 h=20 bind:w="w" bind:h="h" bind:fill="$surface" />
+      <Rectangle name="Rule" y=19 w=343 h=1 bind:y="h - 1" bind:w="w" bind:fill="$arrange.divider" />
+      <Text name="Label" y=4 w=335 h=12 size=9 weight=700 text-align="right" bind:w="w - 8" bind:text="upper(band.label)" bind:fill="$text.dim">BAND</Text>
+    </Frame>
+  </Page>
+  <Page name="band.region">
+    <Frame name="Root" w=120 h=16 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=120 h=16 bind:w="w" bind:h="h" bind:fill="alpha(marker.has_color ? marker.color : $accent, 0.35)" />
+      <Rectangle name="Start" w=2 h=16 bind:h="h" bind:fill="marker.has_color ? marker.color : $accent" />
+      <Text name="Name" x=5 y=3 w=110 h=11 size=9 weight=700 bind:w="max(w - 8, 0)" bind:text="marker.label" bind:fill="$text.bright">Region</Text>
+    </Frame>
+  </Page>
+  <Page name="band.marker">
+    <Frame name="Root" w=80 h=16 bind:w="w" bind:h="h">
+      <Vector name="Flag" w=9 h=16 geometry="M0,0 L9,0 L9,8 L0,16 Z" bind:fill="marker.has_color ? marker.color : $text.dim" />
+      <Text name="Name" x=12 y=3 w=68 h=11 size=9 bind:w="max(w - 12, 0)" bind:text="marker.label" bind:fill="$text">Locator</Text>
+    </Frame>
+  </Page>
+  <Page name="band.tempo">
+    <Frame name="Root" w=40 h=16 bind:w="w" bind:h="h">
+      <Rectangle name="Tick" w=1 h=16 bind:h="h" bind:fill="$text.dim" />
+      <Text name="Text" x=4 y=3 w=60 h=11 size=9 bind:text="mark.text + (mark.typing ? \"|\" : \"\")" bind:fill="mark.typing ? $accent : $text">x</Text>
+    </Frame>
+  </Page>
+  <Page name="band.signature">
+    <Frame name="Root" w=40 h=16 bind:w="w" bind:h="h">
+      <Rectangle name="Tick" w=1 h=16 bind:h="h" bind:fill="$text.dim" />
+      <Text name="Text" x=4 y=3 w=60 h=11 size=9 bind:text="mark.text + (mark.typing ? \"|\" : \"\")" bind:fill="mark.typing ? $accent : $text">x</Text>
+    </Frame>
+  </Page>
+  <Page name="band.key">
+    <Frame name="Root" w=40 h=16 bind:w="w" bind:h="h">
+      <Rectangle name="Tick" w=1 h=16 bind:h="h" bind:fill="$text.dim" />
+      <Text name="Text" x=4 y=3 w=60 h=11 size=9 bind:text="mark.text + (mark.typing ? \"|\" : \"\")" bind:fill="mark.typing ? $accent : $text">x</Text>
+    </Frame>
+  </Page>
+  <Page name="band.chord">
+    <Frame name="Root" w=40 h=16 bind:w="w" bind:h="h">
+      <Rectangle name="Tick" w=1 h=16 bind:h="h" bind:fill="$text.dim" />
+      <Text name="Text" x=4 y=3 w=60 h=11 size=9 bind:text="mark.text + (mark.typing ? \"|\" : \"\")" bind:fill="mark.typing ? $accent : $text">x</Text>
+    </Frame>
+  </Page>
+  <Page name="selection.time">
+    <Frame name="Root" w=80 h=600 bind:w="w" bind:h="h">
+      <Rectangle name="Fill" w=80 h=600 bind:w="w" bind:h="h" bind:fill="$arrange.selection" />
+    </Frame>
+  </Page>
+  <Page name="razor">
+    <Frame name="Root" w=80 h=50 bind:w="w" bind:h="h">
+      <Rectangle name="Fill" w=80 h=50 bind:w="w" bind:h="h" bind:fill="alpha($accent, 0.3)" />
+      <Rectangle name="Edge" x=0.5 y=0.5 w=79 h=49 bind:w="w - 1" bind:h="h - 1" stroke-weight=1 bind:stroke="$accent" />
+    </Frame>
+  </Page>
+  <Page name="marquee">
+    <Frame name="Root" w=80 h=50 bind:w="w" bind:h="h">
+      <Rectangle name="Edge" x=0.5 y=0.5 w=79 h=49 bind:w="w - 1" bind:h="h - 1" stroke-weight=1 bind:stroke="$text.bright" />
+    </Frame>
+  </Page>
+  <Page name="cursor.play">
+    <Frame name="Root" w=1 h=600 bind:w="w" bind:h="h">
+      <Rectangle w=1 h=600 bind:h="h" bind:fill="$playhead" />
+    </Frame>
+  </Page>
+  <Page name="cursor.edit">
+    <Frame name="Root" w=1 h=600 bind:w="w" bind:h="h">
+      <Rectangle w=1 h=600 bind:h="h" bind:fill="$cursor.edit" />
+    </Frame>
+  </Page>
+  <Page name="cursor.other">
+    <Frame name="Root" w=80 h=24 bind:w="w" bind:h="h">
+      <Vector name="Arrow" w=8 h=12 geometry="M0,0 L8,8 L3,8 L0,12 Z" bind:fill="person.color" />
+      <Text name="Name" x=10 y=10 w=70 h=11 size=9 weight=700 bind:text="person.name" bind:fill="person.color">Name</Text>
+    </Frame>
+  </Page>
+  <Page name="lane.envelope">
+    <Frame name="Root" w=800 h=41 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=800 h=40 bind:w="w" bind:h="h - 1" bind:fill="$arrange.row_alt" />
+      <Rectangle name="%curve" w=800 h=40 bind:w="w" bind:h="h - 1" bind:fill="lane.tint" />
+      <Rectangle name="Divider" y=40 w=800 h=1 bind:y="h - 1" bind:w="w" bind:fill="$arrange.divider" />
+      <Frame name="@foot" y=38 w=800 h=5 bind:y="h - 3" bind:w="w" />
+    </Frame>
+  </Page>
+  <Page name="envelope.point">
+    <Frame name="Root" w=7 h=7 bind:w="w" bind:h="h">
+      <Rectangle name="Dot" x=1 y=1 w=5 h=5 radius=2.5 stroke-weight=1.4 bind:stroke="lane.tint" fill="#00000000" />
+    </Frame>
+  </Page>
+  <Page name="automation.item">
+    <Frame name="Root" w=120 h=40 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=120 h=40 bind:w="w" bind:h="h" bind:fill="alpha(lane.tint, 0.18)" />
+      <Rectangle name="Title" w=120 h=9 bind:w="w" bind:fill="lane.tint" />
+      <Text name="Name" x=3 y=0 w=114 h=9 size=7 weight=700 bind:w="max(w - 6, 0)" bind:text="(automation.pooled ? \"∞ \" : \"\") + item.name" fill="#000000">Item</Text>
+      <Rectangle name="%curve" y=9 w=120 h=31 bind:w="w" bind:h="max(h - 9, 0)" bind:fill="lane.tint" />
+    </Frame>
+  </Page>
+  <Page name="tcp.envelope">
+    <Frame name="Root" w=343 h=41 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=343 h=40 bind:w="w" bind:h="h - 1" bind:fill="$surface" />
+      <Rectangle name="Divider" y=40 w=343 h=1 bind:y="h - 1" bind:w="w" bind:fill="$border" />
+      <Rectangle name="Tint" x=4 y=4 w=3 h=32 bind:h="max(h - 9, 1)" bind:fill="lane.tint" />
+      <Text name="Name" x=12 y=4 w=200 h=12 size=10 weight=700 bind:text="lane.name" bind:fill="$text">Volume</Text>
+      <Text name="Readout" x=12 y=18 w=200 h=11 size=9 bind:text="envelope.readout" bind:fill="$text.dim">0.0 dB</Text>
+      <Rectangle name="Arm" x=289 y=4 w=25 h=15 bind:x="w - 54" bind:fill="envelope.armed ? $rec : $local.button" />
+      <Rectangle name="Bypass" x=316 y=4 w=25 h=15 bind:x="w - 28" bind:fill="envelope.bypassed ? $local.active : $local.button" />
+      <Frame name="@arm" x=289 y=4 w=25 h=15 bind:x="w - 54" />
+      <Frame name="@bypass" x=316 y=4 w=25 h=15 bind:x="w - 28" />
+      <Frame name="@hide" x=12 y=4 w=200 h=12 />
+    </Frame>
+  </Page>
+  <Page name="tcp.empty">
+    <Frame name="Root" w=343 h=40 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=343 h=40 bind:w="w" bind:h="h" bind:fill="$arrange.ground" />
+      <Frame name="@add" w=343 h=40 bind:w="w" bind:h="h" />
+    </Frame>
+  </Page>
+  <Page name="toolbar">
+    <Frame name="Root" w=800 h=30 bind:w="w" bind:h="h">
+      <Rectangle name="Ground" w=800 h=30 bind:w="w" bind:h="h" bind:fill="$surface" />
+      <Rectangle name="Rule" y=29 w=800 h=1 bind:y="h - 1" bind:w="w" bind:fill="$border" />
+    </Frame>
+  </Page>
+  <Page name="toolbar.button">
+    <Frame name="Root" w=40 h=22 bind:w="w" bind:h="h">
+      <Rectangle name="Face" w=40 h=22 bind:w="w" bind:h="h" bind:fill="button.has_tint ? button.tint : (button.on ? $local.active : (button.hover ? $local.button_hover : $local.button))" />
+      <Text name="Label" y=5 w=40 h=12 size=9 weight=700 text-align="center" bind:w="w" bind:y="h / 2 - 6" bind:text="upper(button.label)" bind:fill="button.on || button.has_tint ? $local.title_ink : $local.glyph">B</Text>
+    </Frame>
+  </Page>
+  <Page name="browser.head">
+    <Frame name="Root" w=60 h=20 bind:w="w" bind:h="h">
+      <Text name="Label" y=4 w=60 h=12 size=9 weight=700 bind:y="h / 2 - 6" bind:text="upper(band.label)" bind:fill="$text.dim">MEDIA</Text>
+    </Frame>
+  </Page>
+  <Page name="browser.chip">
+    <Frame name="Root" w=60 h=18 bind:w="w" bind:h="h">
+      <Rectangle name="Face" w=60 h=18 bind:w="w" bind:h="h" bind:fill="$surface.raised" />
+      <Rectangle name="Grip" w=3 h=18 bind:h="h" bind:fill="$accent" />
+      <Text name="Label" x=7 y=3 w=50 h=12 size=9 bind:w="max(w - 10, 0)" bind:y="h / 2 - 6" bind:text="chip.label" bind:fill="$text">File</Text>
+    </Frame>
+  </Page>
+</Document>
