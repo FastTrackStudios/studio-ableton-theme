@@ -9,13 +9,13 @@ It's a look-alike in style only. Nothing in it is taken from Ableton or from the
 
 Every picture is drawn by Studio's own views (the showcase: `just theme-gallery <this folder>` in a Studio checkout); regenerate rather than edit.
 
-<p align="center"><img src="gallery/ableton/arrangement.png" width="960" alt="The arrangement, Dark ableton-light=Light"></p>
+<p align="center"><img src="gallery/ableton/arrangement.png" width="960" alt="The arrangement, Dark"></p>
 
 ### Track panel (TCP)
 
-| Dark ableton-light=Light |
-|---|
-| <a href="gallery/ableton/tcp.png"><img src="gallery/ableton/tcp.png" width="960" alt="Track panel, Dark ableton-light=Light"></a> |
+| Dark | Light |
+|---|---|
+| <a href="gallery/ableton/tcp.png"><img src="gallery/ableton/tcp.png" width="480" alt="Track panel, Dark"></a> | <a href="gallery/ableton-light/tcp.png"><img src="gallery/ableton-light/tcp.png" width="480" alt="Track panel, Light"></a> |
 
 ### Arrangement
 
@@ -25,21 +25,21 @@ Every picture is drawn by Studio's own views (the showcase: `just theme-gallery 
 
 **Arrangement**
 
-| Dark ableton-light=Light |
-|---|
-| <a href="gallery/ableton/arrangement.png"><img src="gallery/ableton/arrangement.png" width="960" alt="Arrangement, Dark ableton-light=Light"></a> |
+| Dark | Light |
+|---|---|
+| <a href="gallery/ableton/arrangement.png"><img src="gallery/ableton/arrangement.png" width="480" alt="Arrangement, Dark"></a> | <a href="gallery/ableton-light/arrangement.png"><img src="gallery/ableton-light/arrangement.png" width="480" alt="Arrangement, Light"></a> |
 
 **Arrangement with comping lanes**
 
-| Dark ableton-light=Light |
-|---|
-| <a href="gallery/ableton/arrangement-with-comping-lanes.png"><img src="gallery/ableton/arrangement-with-comping-lanes.png" width="960" alt="Arrangement with comping lanes, Dark ableton-light=Light"></a> |
+| Dark | Light |
+|---|---|
+| <a href="gallery/ableton/arrangement-with-comping-lanes.png"><img src="gallery/ableton/arrangement-with-comping-lanes.png" width="480" alt="Arrangement with comping lanes, Dark"></a> | <a href="gallery/ableton-light/arrangement-with-comping-lanes.png"><img src="gallery/ableton-light/arrangement-with-comping-lanes.png" width="480" alt="Arrangement with comping lanes, Light"></a> |
 
 ### Mixer
 
-| Dark ableton-light=Light |
-|---|
-| <a href="gallery/ableton/mixer.png"><img src="gallery/ableton/mixer.png" width="960" alt="Mixer, Dark ableton-light=Light"></a> |
+| Dark | Light |
+|---|---|
+| <a href="gallery/ableton/mixer.png"><img src="gallery/ableton/mixer.png" width="480" alt="Mixer, Dark"></a> | <a href="gallery/ableton-light/mixer.png"><img src="gallery/ableton-light/mixer.png" width="480" alt="Mixer, Light"></a> |
 
 ### MIDI editor
 
@@ -47,20 +47,20 @@ Every picture is drawn by Studio's own views (the showcase: `just theme-gallery 
 
 ### Transport and progress bar
 
-| Dark ableton-light=Light |
-|---|
-| <a href="gallery/ableton/transport-and-progress.png"><img src="gallery/ableton/transport-and-progress.png" width="960" alt="Transport and progress, Dark ableton-light=Light"></a> |
+| Dark | Light |
+|---|---|
+| <a href="gallery/ableton/transport-and-progress.png"><img src="gallery/ableton/transport-and-progress.png" width="480" alt="Transport and progress, Dark"></a> | <a href="gallery/ableton-light/transport-and-progress.png"><img src="gallery/ableton-light/transport-and-progress.png" width="480" alt="Transport and progress, Light"></a> |
 
 ### Arrangement, gesture by gesture
 
 *Not yet:* the showcase's clip of each gesture, in this pack's themes.
 
-**Sizes.** Each still is drawn at the size below and shown at 960 px wide (click for full size):
+**Sizes.** Each still is drawn at the size below and shown at 480 px wide (click for full size):
 
-- `tcp.png`: 343×697, at most 55 KiB
-- `arrangement.png`: 1280×800, at most 95 KiB
+- `tcp.png`: 343×697, at most 57 KiB
+- `arrangement.png`: 1280×800, at most 96 KiB
 - `arrangement-with-comping-lanes.png`: 937×58, at most 3 KiB
-- `mixer.png`: 1280×800, at most 33 KiB
+- `mixer.png`: 1280×800, at most 34 KiB
 - `transport-and-progress.png`: 1280×360, at most 13 KiB
 
 <!-- /gallery -->
