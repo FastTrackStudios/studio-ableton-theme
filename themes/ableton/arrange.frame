@@ -5,7 +5,7 @@
   <Page name="item.audio">
     <Frame name="Clip" w=160 h=47 bind:w="w" bind:h="h" clip=true>
       <Rectangle name="Body" w=160 h=47 bind:w="w" bind:h="h" bind:fill="item.muted ? $surface.raised : mix(item.color, $arrange.ground, 0.45)" />
-      <Rectangle name="%peaks" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" bind:fill="alpha(#000000, 0.62)" bind:visible="!item.offline && h > 16" />
+      <Rectangle name="%peaks" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" arg:ink="alpha(#000000, 0.62)" bind:visible="!item.offline && h > 16" />
       <Text name="Offline" y=22 w=160 h=12 size=9 weight=700 text-align="center" bind:w="w" bind:y="h / 2 - 2" bind:visible="item.offline" fill="#000000">MEDIA OFFLINE</Text>
       <Rectangle name="Title" w=160 h=11 bind:w="w" bind:fill="item.muted ? $text.faint : (item.selected ? darken(item.color, 0.45) : item.color)" />
       <Text name="Name" x=3 y=1 w=150 h=10 size=8 weight=700 bind:w="max(w - 6, 0)" bind:text="item.name" bind:fill="item.selected ? item.color : $local.title_ink">Clip</Text>
@@ -23,7 +23,7 @@
   <Page name="item.midi">
     <Frame name="Clip" w=160 h=47 bind:w="w" bind:h="h" clip=true>
       <Rectangle name="Body" w=160 h=47 bind:w="w" bind:h="h" bind:fill="item.muted ? $surface.raised : mix(item.color, $arrange.ground, 0.45)" />
-      <Rectangle name="%notes" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" bind:fill="alpha(#000000, 0.7)" bind:visible="!item.offline && h > 16" />
+      <Rectangle name="%notes" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" arg:ink="alpha(#000000, 0.7)" bind:visible="!item.offline && h > 16" />
       <Text name="Offline" y=22 w=160 h=12 size=9 weight=700 text-align="center" bind:w="w" bind:y="h / 2 - 2" bind:visible="item.offline" fill="#000000">MEDIA OFFLINE</Text>
       <Rectangle name="Title" w=160 h=11 bind:w="w" bind:fill="item.muted ? $text.faint : (item.selected ? darken(item.color, 0.45) : item.color)" />
       <Text name="Name" x=3 y=1 w=150 h=10 size=8 weight=700 bind:w="max(w - 6, 0)" bind:text="item.name" bind:fill="item.selected ? item.color : $local.title_ink">Clip</Text>
@@ -41,7 +41,7 @@
   <Page name="item.lighting">
     <Frame name="Clip" w=160 h=47 bind:w="w" bind:h="h" clip=true>
       <Rectangle name="Body" w=160 h=47 bind:w="w" bind:h="h" bind:fill="item.muted ? $surface.raised : mix(item.color, $arrange.ground, 0.45)" />
-      <Rectangle name="%swatches" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" bind:fill="#000000" bind:visible="!item.offline && h > 16" />
+      <Rectangle name="%swatches" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" arg:ink="#000000" bind:visible="!item.offline && h > 16" />
       <Text name="Offline" y=22 w=160 h=12 size=9 weight=700 text-align="center" bind:w="w" bind:y="h / 2 - 2" bind:visible="item.offline" fill="#000000">MEDIA OFFLINE</Text>
       <Rectangle name="Title" w=160 h=11 bind:w="w" bind:fill="item.muted ? $text.faint : (item.selected ? darken(item.color, 0.45) : item.color)" />
       <Text name="Name" x=3 y=1 w=150 h=10 size=8 weight=700 bind:w="max(w - 6, 0)" bind:text="item.name" bind:fill="item.selected ? item.color : $local.title_ink">Clip</Text>
@@ -59,7 +59,7 @@
   <Page name="item.video">
     <Frame name="Clip" w=160 h=47 bind:w="w" bind:h="h" clip=true>
       <Rectangle name="Body" w=160 h=47 bind:w="w" bind:h="h" bind:fill="item.muted ? $surface.raised : mix(item.color, $arrange.ground, 0.45)" />
-      <Rectangle name="%frames" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" bind:fill="#ffffff" bind:visible="!item.offline && h > 16" />
+      <Rectangle name="%frames" y=12 w=160 h=34 bind:w="w" bind:h="max(h - 13, 0)" arg:ink="#ffffff" bind:visible="!item.offline && h > 16" />
       <Text name="Offline" y=22 w=160 h=12 size=9 weight=700 text-align="center" bind:w="w" bind:y="h / 2 - 2" bind:visible="item.offline" fill="#000000">MEDIA OFFLINE</Text>
       <Rectangle name="Title" w=160 h=11 bind:w="w" bind:fill="item.muted ? $text.faint : (item.selected ? darken(item.color, 0.45) : item.color)" />
       <Text name="Name" x=3 y=1 w=150 h=10 size=8 weight=700 bind:w="max(w - 6, 0)" bind:text="item.name" bind:fill="item.selected ? item.color : $local.title_ink">Clip</Text>
@@ -230,7 +230,7 @@
   <Page name="lane.envelope">
     <Frame name="Root" w=800 h=41 bind:w="w" bind:h="h">
       <Rectangle name="Ground" w=800 h=40 bind:w="w" bind:h="h - 1" bind:fill="$arrange.row_alt" />
-      <Rectangle name="%curve" w=800 h=40 bind:w="w" bind:h="h - 1" bind:fill="lane.tint" />
+      <Rectangle name="%curve" w=800 h=40 bind:w="w" bind:h="h - 1" arg:ink="lane.tint" />
       <Rectangle name="Divider" y=40 w=800 h=1 bind:y="h - 1" bind:w="w" bind:fill="$arrange.divider" />
       <Frame name="@foot" y=38 w=800 h=5 bind:y="h - 3" bind:w="w" />
     </Frame>
@@ -245,7 +245,7 @@
       <Rectangle name="Ground" w=120 h=40 bind:w="w" bind:h="h" bind:fill="alpha(lane.tint, 0.18)" />
       <Rectangle name="Title" w=120 h=9 bind:w="w" bind:fill="lane.tint" />
       <Text name="Name" x=3 y=0 w=114 h=9 size=7 weight=700 bind:w="max(w - 6, 0)" bind:text="(automation.pooled ? \"∞ \" : \"\") + item.name" fill="#000000">Item</Text>
-      <Rectangle name="%curve" y=9 w=120 h=31 bind:w="w" bind:h="max(h - 9, 0)" bind:fill="lane.tint" />
+      <Rectangle name="%curve" y=9 w=120 h=31 bind:w="w" bind:h="max(h - 9, 0)" arg:ink="lane.tint" />
     </Frame>
   </Page>
   <Page name="tcp.envelope">
